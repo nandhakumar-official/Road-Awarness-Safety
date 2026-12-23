@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Interactive road awareness web app teaching everyday Indian left-hand traffic rules in English and Tamil.",
+  "author": {
+    "name": "Nandhakumar",
+    "email": "nandhakumarchinnasami@gmail.com",
+    "url": "https://www.linkedin.com/in/nandhakumarchinnasami"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

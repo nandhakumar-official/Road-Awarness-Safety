@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, ShieldCheck } from 'lucide-react';
+import { Linkedin, Mail, ShieldCheck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { t, UI_STRINGS } from '../../data/i18n';
 import { SITE_CONFIG } from '../../data/siteConfig';
@@ -25,6 +25,15 @@ export const Footer: React.FC = () => {
           <span className="text-stone-500 dark:text-stone-400 font-medium">
             {t(UI_STRINGS.leftHandNotice, language)}
           </span>
+          <a
+            href={SITE_CONFIG.linkedInUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-[#0A66C2] dark:hover:text-sky-400 transition-colors"
+          >
+            <Linkedin className="w-3.5 h-3.5" />
+            <span>LinkedIn</span>
+          </a>
           <a
             href={mailHref}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-800 dark:text-stone-200 hover:text-[#0D6E46] dark:hover:text-emerald-400 underline underline-offset-4 transition-colors"
