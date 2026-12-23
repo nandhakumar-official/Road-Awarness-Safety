@@ -67,24 +67,24 @@ export const HomePage: React.FC<HomePageProps> = ({
               {t(UI_STRINGS.heroSubtitle, language)}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={onOpenCourse}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D6E46] hover:bg-[#0B5A39] text-white font-bold text-sm sm:text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D6E46] hover:bg-[#0B5A39] text-white font-bold text-sm sm:text-base transition-colors"
               >
-                <BookOpen className="w-4 h-4" />
+                <BookOpen className="w-4 h-4 shrink-0" />
                 <span>{t(UI_STRINGS.startCourseBtn, language)}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onSelectScenario('theatre-gate-construction-merge')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-semibold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 font-semibold text-sm transition-colors"
               >
-                <Play className="w-3.5 h-3.5 text-[#0D6E46] dark:text-emerald-400 fill-current" />
-                <span>
+                <Play className="w-3.5 h-3.5 text-[#0D6E46] dark:text-emerald-400 fill-current shrink-0" />
+                <span className="truncate">
                   {language === 'ta'
                     ? 'தியேட்டர் கேட் & சாலைப் பணி'
                     : 'Featured: Theatre Gate & Construction'}

@@ -16,6 +16,8 @@ interface SelectMenuProps {
   icon?: React.ReactNode;
   headerTitle?: string;
   align?: 'left' | 'right';
+  mobileAlign?: 'left' | 'right';
+  fullWidthOnMobile?: boolean;
   menuWidthClass?: string;
 }
 
@@ -27,6 +29,8 @@ export const SelectMenu: React.FC<SelectMenuProps> = ({
   icon,
   headerTitle,
   align = 'right',
+  mobileAlign,
+  fullWidthOnMobile = false,
   menuWidthClass = 'w-56',
 }) => {
   const [open, setOpen] = useState(false);
@@ -51,15 +55,34 @@ export const SelectMenu: React.FC<SelectMenuProps> = ({
     };
   }, []);
 
+  const resolvedMobileAlign = mobileAlign ?? align;
+  const alignClasses =
+    resolvedMobileAlign === align
+      ? align === 'right'
+        ? 'right-0'
+        : 'left-0'
+      : resolvedMobileAlign === 'left'
+        ? align === 'right'
+          ? 'left-0 sm:left-auto sm:right-0'
+          : 'left-0'
+        : align === 'left'
+          ? 'right-0 sm:right-auto sm:left-0'
+          : 'right-0';
+
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div
+      ref={rootRef}
+      className={`relative ${fullWidthOnMobile ? 'w-full sm:w-auto' : 'inline-block'}`}
+    >
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel}
-        className={`inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-emerald-600/40 ${
+        className={`${
+          fullWidthOnMobile ? 'w-full sm:w-auto' : ''
+        } inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-emerald-600/40 ${
           open
             ? 'bg-white dark:bg-[#1E222A] border-emerald-600/60 dark:border-emerald-500/50 text-stone-900 dark:text-white shadow-sm'
             : 'bg-white/90 dark:bg-[#181B22] border-stone-300/90 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-500'
@@ -85,9 +108,7 @@ export const SelectMenu: React.FC<SelectMenuProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
-            className={`absolute ${
-              align === 'right' ? 'right-0' : 'left-0'
-            } mt-1.5 ${menuWidthClass} max-h-72 overflow-y-auto rounded-xl bg-white dark:bg-[#181B22] border border-stone-200 dark:border-stone-700 shadow-xl shadow-stone-900/10 dark:shadow-black/60 p-1.5 z-50`}
+            className={`absolute ${alignClasses} mt-1.5 ${menuWidthClass} max-w-[calc(100vw-1.5rem)] max-h-72 overflow-y-auto rounded-xl bg-white dark:bg-[#181B22] border border-stone-200 dark:border-stone-700 shadow-xl shadow-stone-900/10 dark:shadow-black/60 p-1.5 z-50`}
           >
             {headerTitle && (
               <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500 border-b border-stone-100 dark:border-stone-800 mb-1">

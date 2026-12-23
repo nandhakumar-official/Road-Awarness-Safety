@@ -13,15 +13,15 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="border-t border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-[#0D0F13] mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
-        <div className="flex items-center gap-2 font-semibold text-stone-800 dark:text-stone-200">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+        <div className="flex items-center justify-center sm:justify-start gap-2 font-semibold text-stone-800 dark:text-stone-200">
           <ShieldCheck className="w-4 h-4 text-[#0D6E46] dark:text-emerald-400 shrink-0" />
           <span>
             {t(UI_STRINGS.brandName, language)} — By {SITE_CONFIG.creatorName}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">
           <span className="text-stone-500 dark:text-stone-400 font-medium">
             {t(UI_STRINGS.leftHandNotice, language)}
           </span>

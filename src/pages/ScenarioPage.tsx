@@ -32,7 +32,7 @@ export const ScenarioPage: React.FC<ScenarioPageProps> = ({
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <button
               type="button"
               onClick={onBackToHome}
@@ -86,13 +86,13 @@ export const ScenarioPage: React.FC<ScenarioPageProps> = ({
           <button
             type="button"
             onClick={() => onSelectScenario(nextScenario.id)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0D6E46] hover:bg-[#0B5A39] text-white font-bold text-sm sm:text-base transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#0D6E46] hover:bg-[#0B5A39] text-white font-bold text-sm sm:text-base transition-colors text-left"
           >
-            <span>
+            <span className="truncate">
               {t(UI_STRINGS.nextLesson, language)}:{' '}
               {t(nextScenario.title, language)}
             </span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         </div>
       )}

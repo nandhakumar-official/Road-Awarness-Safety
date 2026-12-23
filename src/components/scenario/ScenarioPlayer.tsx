@@ -305,43 +305,43 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({ scenario }) => {
         <div
           role="group"
           aria-label="Camera perspective"
-          className="inline-flex items-center rounded-lg bg-stone-100 dark:bg-[#111317] p-1 border border-stone-200 dark:border-stone-800 self-start lg:self-auto"
+          className="grid grid-cols-3 sm:inline-flex items-center rounded-lg bg-stone-100 dark:bg-[#111317] p-1 border border-stone-200 dark:border-stone-800 w-full sm:w-auto"
         >
           <button
             type="button"
             onClick={() => setViewMode('split')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors text-center leading-tight ${
               viewMode === 'split'
                 ? 'bg-white dark:bg-stone-800 text-stone-900 dark:text-white shadow-sm'
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
-            <Columns2 className="w-3.5 h-3.5" />
-            <span>{t(UI_STRINGS.viewSplit, language)}</span>
+            <Columns2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{t(UI_STRINGS.viewSplit, language)}</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode('top')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors text-center leading-tight ${
               viewMode === 'top'
                 ? 'bg-white dark:bg-stone-800 text-stone-900 dark:text-white shadow-sm'
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
-            <Eye className="w-3.5 h-3.5" />
-            <span>{t(UI_STRINGS.viewTopDown, language)}</span>
+            <Eye className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{t(UI_STRINGS.viewTopDown, language)}</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode('driver')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors text-center leading-tight ${
               viewMode === 'driver'
                 ? 'bg-white dark:bg-stone-800 text-stone-900 dark:text-white shadow-sm'
                 : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
             }`}
           >
-            <Car className="w-3.5 h-3.5" />
-            <span>{t(UI_STRINGS.viewDriverFront, language)}</span>
+            <Car className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{t(UI_STRINGS.viewDriverFront, language)}</span>
           </button>
         </div>
       </div>
@@ -480,8 +480,8 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({ scenario }) => {
         </div>
 
         {/* Controls Bar */}
-        <div className="bg-[#181B22] text-white px-4 py-3 flex flex-wrap items-center gap-3 border-t border-stone-800">
-          <div className="flex items-center gap-2">
+        <div className="bg-[#181B22] text-white px-3 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 border-t border-stone-800">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handlePlayPause}
@@ -510,7 +510,7 @@ export const ScenarioPlayer: React.FC<ScenarioPlayerProps> = ({ scenario }) => {
             </button>
           </div>
 
-          <div className="flex-1 min-w-[160px] flex items-center gap-3">
+          <div className="flex-1 min-w-0 flex items-center gap-3">
             <input
               type="range"
               min={0}

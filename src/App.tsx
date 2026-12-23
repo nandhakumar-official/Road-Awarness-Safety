@@ -51,7 +51,7 @@ const AppShell: React.FC = () => {
       : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#111317] text-stone-100">
+    <div className="min-h-screen flex flex-col bg-[#111317] text-stone-100 overflow-x-clip">
       <Header
         currentRoute={route}
         onNavigate={navigate}
@@ -59,7 +59,7 @@ const AppShell: React.FC = () => {
         totalCount={SCENARIOS.length}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={route}

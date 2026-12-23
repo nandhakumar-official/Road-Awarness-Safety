@@ -116,7 +116,7 @@ const SignSvg: React.FC<{ sign: RoadSignItem }> = ({ sign }) => {
   };
 
   return (
-    <svg viewBox="0 0 100 100" className="w-20 h-20 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 100 100" className="w-16 h-16 sm:w-20 sm:h-20 shrink-0" aria-hidden="true">
       {sign.shape === 'octagon' && (
         <polygon points="30,8 70,8 92,30 92,70 70,92 30,92 8,70 8,30" fill="#DC2626" stroke="#FFFFFF" strokeWidth="4" />
       )}
@@ -305,7 +305,7 @@ const BikerPoseSvg: React.FC<{ pose: BikerGroupSignal['pose'] }> = ({ pose }) =>
   };
 
   return (
-    <svg viewBox="0 0 100 100" className="w-20 h-20 shrink-0 rounded-lg bg-[#1A2230] border border-stone-700 p-1" aria-hidden="true">
+    <svg viewBox="0 0 100 100" className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-[#1A2230] border border-stone-700 p-1" aria-hidden="true">
       <rect x="46" y="70" width="8" height="22" rx="3" fill="#475569" />
       <rect x="42" y="64" width="16" height="8" rx="3" fill={pose === 'stop' || pose === 'slow-down' ? '#FF2E2E' : '#EF4444'} />
       {(pose === 'left-turn' || pose === 'pull-off') && (

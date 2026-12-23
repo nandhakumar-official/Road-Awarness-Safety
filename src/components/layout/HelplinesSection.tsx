@@ -84,6 +84,8 @@ export const HelplinesSection: React.FC = () => {
           onChange={setSelectedStateId}
           ariaLabel="Select Indian State or Union Territory"
           headerTitle="State / Region"
+          mobileAlign="left"
+          fullWidthOnMobile
           menuWidthClass="w-64"
           icon={<MapPin className="w-3.5 h-3.5 text-[#0D6E46] dark:text-emerald-400 shrink-0" />}
         />
