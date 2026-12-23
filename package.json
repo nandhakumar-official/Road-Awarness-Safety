@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Interactive road awareness web app teaching everyday Indian left-hand traffic rules in English and Tamil.",
+  "description": "Interactive Indian road safety web app with 9-module driving scenarios, top-down & driver POV animations, IRC road signs, state helplines, and GPS-proof civic road reporting in 6 Indian languages.",
   "author": {
     "name": "Nandhakumar",
     "email": "nandhakumarchinnasami@gmail.com",
