@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111317;
+    color: #f5f5f4;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3 {
+    font-family: "Space Grotesk", "DM Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Malayalam", "Noto Sans Kannada", "Noto Sans Telugu", system-ui, sans-serif;
+  }
+}
+
+/* Clean tactile scrubber for both Day & Dark modes */
+input[type='range'].road-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(148, 163, 184, 0.35);
+  height: 5px;
+  border-radius: 9999px;
+}
+
+input[type='range'].road-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].road-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
