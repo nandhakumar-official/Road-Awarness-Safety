@@ -29,7 +29,7 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
       const modScenarios = SCENARIOS.filter((s) => s.moduleId === mod.id);
       expect(modScenarios.length).toBeGreaterThanOrEqual(2);
     }
-    expect(SCENARIOS).toHaveLength(35);
+    expect(SCENARIOS).toHaveLength(36);
   });
 
   it('validates all 18 road signs, 9 biker group signals, and 6 helplines across 6 languages', () => {
@@ -145,7 +145,7 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
     }
   });
 
-  it('validates all 6 languages, right/wrong outcomes, and 3 quiz questions for all 35 scenarios', () => {
+  it('validates all 6 languages, right/wrong outcomes, and 3 quiz questions for all 36 scenarios', () => {
     const seenIds = new Set<string>();
     for (const sc of SCENARIOS) {
       expect(seenIds.has(sc.id)).toBe(false);

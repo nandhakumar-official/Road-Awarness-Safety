@@ -7,6 +7,7 @@ import sixLaneHighway from './lane-discipline/six-lane-highway.json';
 import slowVehiclesLeft from './lane-discipline/slow-vehicles-left.json';
 import overtakingRight from './lane-discipline/overtaking-right.json';
 import changingLanesMsm from './lane-discipline/changing-lanes-msm.json';
+import yieldTrappedLaneMerge from './lane-discipline/yield-trapped-lane-merge.json';
 
 // Module 2: Junctions, Gates & Roundabouts
 import theatreGateConstructionMerge from './junctions/theatre-gate-construction-merge.json';
@@ -60,6 +61,7 @@ export const SCENARIOS: ScenarioData[] = [
   slowVehiclesLeft as ScenarioData,
   overtakingRight as ScenarioData,
   changingLanesMsm as ScenarioData,
+  yieldTrappedLaneMerge as ScenarioData,
   theatreGateConstructionMerge as ScenarioData,
   unsignalizedFourRoad as ScenarioData,
   signalizedJunctionTurns as ScenarioData,

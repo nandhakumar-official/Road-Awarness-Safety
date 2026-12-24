@@ -9,7 +9,7 @@ It teaches everyday Indian road situations in **simple English** with instant to
 ## Features
 
 - **Home Page**: Short introduction, course progress bar, module filter pills, and scenario cards with live top-down SVG thumbnails.
-- **Full Course Page**: Structured 9-module driving class syllabus (35 complete scenarios) with persistent progress tracking (`localStorage`) across lessons and quizzes.
+- **Full Course Page**: Structured 9-module driving class syllabus (36 complete scenarios) with persistent progress tracking (`localStorage`) across lessons and quizzes.
 - **Road Signs & Biker Group Signals (`#/signs`)**: 18 IRC road signs (Mandatory, Cautionary, Informatory) + 9 animated motorcycle group hand signals.
 - **Road Report & Citizen Rights (`#/report`)**: Authority finder (Traffic Police, Municipal Corp, State PWD/DRSC, NHAI `1033`, CPGRAMS), state grievance portals, geolocation camera apps, GPS pin helper, and formal complaint draft builder.
 - **State-Wise & National Helplines**: Click-to-call emergency & traffic numbers (`112`, `1033`, `108`, `1073`, and state traffic control rooms).
