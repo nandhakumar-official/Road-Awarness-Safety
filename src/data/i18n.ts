@@ -7,10 +7,10 @@ export const SUPPORTED_LANGUAGES: Array<{
 }> = [
   { code: 'ta', nativeLabel: 'தமிழ்', englishName: 'Tamil' },
   { code: 'en', nativeLabel: 'EN', englishName: 'English' },
-  { code: 'hi', nativeLabel: 'हिन्दी', englishName: 'Hindi' },
   { code: 'ml', nativeLabel: 'മലയാളം', englishName: 'Malayalam' },
   { code: 'kn', nativeLabel: 'ಕನ್ನಡ', englishName: 'Kannada' },
   { code: 'te', nativeLabel: 'తెలుగు', englishName: 'Telugu' },
+  { code: 'hi', nativeLabel: 'हिन्दी', englishName: 'Hindi' },
 ];
 
 export function t(text: LocalizedText | undefined, lang: Language): string {
