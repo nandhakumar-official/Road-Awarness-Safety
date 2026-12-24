@@ -117,17 +117,33 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
               {t(
                 {
-                  en: '3 Quick Rules Before You Drive',
-                  ta: 'ஓட்டும் முன் 3 முக்கிய விதிகள்',
-                  hi: 'ड्राइविंग से पहले 3 मुख्य नियम',
-                  ml: 'യാത്രയ്ക്ക് മുമ്പ് 3 പ്രധാന നിയമങ്ങൾ',
-                  kn: 'ಚಾಲನೆಗೆ ಮುನ್ನ 3 ಮುಖ್ಯ ನಿಯಮಗಳು',
-                  te: 'డ్రైవింగ్ ముందు 3 ముఖ్య నియమాలు',
+                  en: '4 Quick Rules Before You Drive',
+                  ta: 'ஓட்டும் முன் 4 முக்கிய விதிகள்',
+                  hi: 'ड्राइविंग से पहले 4 मुख्य नियम',
+                  ml: 'യാത്രയ്ക്ക് മുമ്പ് 4 പ്രധാന നിയമങ്ങൾ',
+                  kn: 'ಚಾಲನೆಗೆ ಮುನ್ನ 4 ಮುಖ್ಯ ನಿಯಮಗಳು',
+                  te: 'డ్రైవింగ్ ముందు 4 ముఖ్య నియమాలు',
                 },
                 language
               )}
             </p>
             <ul className="space-y-2.5 text-sm text-stone-700 dark:text-stone-300">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0D6E46] dark:text-emerald-400 shrink-0 mt-0.5" />
+                <span>
+                  {t(
+                    {
+                      en: 'Strap BIS helmets (rider & pillion) and wear seatbelts (front & rear).',
+                      ta: 'இருசக்கர வாகனத்தில் இருவரும் ஹெல்மெட், காரில் அனைவரும் சீட்பெல்ட் அணியுங்கள்.',
+                      hi: 'दोपहिया पर दोनों सवार हेलमेट (स्ट्रैप सहित) और कार में सभी सीटबेल्ट पहनें।',
+                      ml: 'ബൈക്കിൽ ഇരുവരും ഹെൽമെറ്റും കാറിൽ എല്ലാവരും സീറ്റ്ബെൽറ്റും ധരിക്കുക.',
+                      kn: 'ಬೈಕ್‌ನಲ್ಲಿ ಇಬ್ಬರೂ ಹೆಲ್ಮೆಟ್ ಮತ್ತು ಕಾರಿನಲ್ಲಿ ಎಲ್ಲರೂ ಸೀಟ್‌ಬೆಲ್ಟ್ ಧರಿಸಿ.',
+                      te: 'బైక్‌పై ఇద్దరూ హెల్మెట్ (స్ట్రాప్‌తో) మరియు కారులో అందరూ సీట్‌బెల్ట్ వేసుకోండి.',
+                    },
+                    language
+                  )}
+                </span>
+              </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#0D6E46] dark:text-emerald-400 shrink-0 mt-0.5" />
                 <span>
