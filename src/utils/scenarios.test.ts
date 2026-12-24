@@ -32,8 +32,8 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
     expect(SCENARIOS).toHaveLength(36);
   });
 
-  it('validates all 18 road signs, 9 biker group signals, and 6 helplines across 6 languages', () => {
-    expect(ROAD_SIGNS).toHaveLength(18);
+  it('validates all 22 road signs, 16 biker group signals, and 6 helplines across 6 languages', () => {
+    expect(ROAD_SIGNS).toHaveLength(22);
     for (const sign of ROAD_SIGNS) {
       for (const lang of LANGUAGES) {
         expect(sign.title[lang]?.trim().length).toBeGreaterThan(0);
@@ -41,7 +41,7 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
       }
     }
 
-    expect(BIKER_GROUP_SIGNALS).toHaveLength(9);
+    expect(BIKER_GROUP_SIGNALS).toHaveLength(16);
     for (const sig of BIKER_GROUP_SIGNALS) {
       for (const lang of LANGUAGES) {
         expect(sig.title[lang]?.trim().length).toBeGreaterThan(0);

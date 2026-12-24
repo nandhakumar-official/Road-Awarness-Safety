@@ -24,7 +24,11 @@ export interface RoadSignItem {
     | 'men-at-work'
     | 'railway'
     | 'hospital'
-    | 'fuel';
+    | 'fuel'
+    | 'food'
+    | 'tea'
+    | 'rest-area'
+    | 'first-aid';
   title: LocalizedText;
   meaning: LocalizedText;
 }
@@ -298,6 +302,94 @@ export const ROAD_SIGNS: RoadSignItem[] = [
       ml: 'മുന്നിൽ പെട്രോൾ പമ്പ്; തിരിയുന്നതിന് മുമ്പ് ഇടത് ഇൻഡിക്കേറ്റർ ഇടുക.',
       kn: 'ಮುಂದೆ ಪೆಟ್ರೋಲ್ ಬಂಕ್ ಇದೆ; ತಿರುಗುವ ಮೊದಲು ಎಡ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ.',
       te: 'ముందు పెట్రోల్ పంప్ ఉంది; మళ్ళే ముందు ఎడమ ఇండికేటర్ వేయండి.',
+    },
+  },
+  {
+    id: 'eating-place',
+    category: 'informatory',
+    shape: 'rect-blue',
+    symbol: 'food',
+    title: {
+      en: 'Eating Place / Highway Food',
+      ta: 'உணவகம் (Eating Place)',
+      hi: 'भोजनालय / ढाबा (Eating Place)',
+      ml: 'ഭക്ഷണശാല (Eating Place)',
+      kn: 'ಭೋಜನಾಲಯ (Eating Place)',
+      te: 'భోజనశాల (Eating Place)',
+    },
+    meaning: {
+      en: 'Indicates a restaurant or highway dhaba ahead; signal left early before turning into parking.',
+      ta: 'முன்னால் உணவகம் உள்ளது; நிறுத்தத்திற்குத் திரும்பும் முன் இடது இண்டிகேட்டர் போடுங்கள்.',
+      hi: 'आगे भोजनालय या ढाबा है; पार्किंग में मुड़ने से पहले बायाँ इंडिकेटर दें।',
+      ml: 'മുന്നിൽ ഭക്ഷണശാലയുണ്ട്; പാർക്കിംഗിലേക്ക് തിരിയുന്നതിന് മുമ്പ് ഇടത് ഇൻഡിക്കേറ്റർ ഇടുക.',
+      kn: 'ಮುಂದೆ ಹೋಟೆಲ್ ಇದೆ; ಪಾರ್ಕಿಂಗ್‌ಗೆ ತಿರುಗುವ ಮೊದಲು ಎಡ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ.',
+      te: 'ముందు భోజనశాల ఉంది; పార్కింగ్‌లోకి తిరిగే ముందు ఎడమ ఇండికేటర్ వేయండి.',
+    },
+  },
+  {
+    id: 'light-refreshment',
+    category: 'informatory',
+    shape: 'rect-blue',
+    symbol: 'tea',
+    title: {
+      en: 'Light Refreshment / Tea & Coffee',
+      ta: 'தேநீர் / சிற்றுண்டி நிலையம்',
+      hi: 'चाय-नाश्ता / रिफ्रेशमेंट',
+      ml: 'ചായ / ലഘുഭക്ഷണം',
+      kn: 'ಚಹಾ / ಲಘು ಉಪಹಾರ',
+      te: 'టీ / స్నాక్స్ విశ్రాంతి',
+    },
+    meaning: {
+      en: 'Indicates tea, coffee, or snacks ahead — ideal for a safe 15-minute fatigue break on long rides.',
+      ta: 'முன்னால் தேநீர் / சிற்றுண்டி கடை உள்ளது — நீண்ட பயணத்தில் பாதுகாப்பான ஓய்வு எடுக்கலாம்.',
+      hi: 'आगे चाय-कॉफ़ी और नाश्ता उपलब्ध है — लंबी यात्रा में थकान मिटाने के लिए सुरक्षित रुकें।',
+      ml: 'മുന്നിൽ ചായയും ലഘുഭക്ഷണവും ലഭ്യമാണ് — ദീർഘയാത്രയിൽ വിശ്രമിക്കാൻ നല്ലതാണ്.',
+      kn: 'ಮುಂದೆ ಚಹಾ/ಉಪಹಾರ ಲಭ್ಯವಿದೆ — ದೀರ್ಘ ಪ್ರಯಾಣದಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.',
+      te: 'ముందు టీ/టిఫిన్ అందుబాటులో ఉంది — సుదూర ప్రయాణంలో విశ్రాంతి తీసుకోండి.',
+    },
+  },
+  {
+    id: 'resting-place',
+    category: 'informatory',
+    shape: 'rect-blue',
+    symbol: 'rest-area',
+    title: {
+      en: 'Resting Place / Highway Rest Area',
+      ta: 'ஓய்வெடுக்கும் இடம் (Rest Area)',
+      hi: 'विश्राम स्थल (Rest Area)',
+      ml: 'വിശ്രമ കേന്ദ്രം (Rest Area)',
+      kn: 'ವಿಶ್ರಾಂತಿ ಸ್ಥಳ (Rest Area)',
+      te: 'విశ్రాంతి స్థలం (Rest Area)',
+    },
+    meaning: {
+      en: 'Designated highway rest stop or motel ahead — never sleep or park on the live highway shoulder.',
+      ta: 'நெடுஞ்சாலை ஓய்விடம் உள்ளது — ஒருபோதும் நெடுஞ்சாலை ஓரத்தில் நிறுத்தித் தூங்காதீர்கள்.',
+      hi: 'आगे निर्धारित विश्राम स्थल है — कभी भी हाईवे किनारे वाहन खड़ा कर न सोएँ।',
+      ml: 'മുന്നിൽ വിശ്രമ കേന്ദ്രമുണ്ട് — ഹൈവേ വശത്ത് വാഹനം നിർത്തി ഉറങ്ങരുത്.',
+      kn: 'ಮುಂದೆ ವಿಶ್ರಾಂತಿ ಸ್ಥಳವಿದೆ — ಹೆದ್ದಾರಿ ಬದಿಯಲ್ಲಿ ನಿಲ್ಲಿಸಿ ಮಲಗಬೇಡಿ.',
+      te: 'ముందు విశ్రాంతి కేంద్రం ఉంది — హైవే పక్కన ఆగి నిద్రపోవద్దు.',
+    },
+  },
+  {
+    id: 'first-aid',
+    category: 'informatory',
+    shape: 'rect-blue',
+    symbol: 'first-aid',
+    title: {
+      en: 'First-Aid Post',
+      ta: 'முதலுதவி மையம் (First Aid)',
+      hi: 'प्राथमिक चिकित्सा केंद्र (First Aid)',
+      ml: 'പ്രഥമശുശ്രൂഷാ കേന്ദ്രം (First Aid)',
+      kn: 'ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರ (First Aid)',
+      te: 'ప్రథమ చికిత్స కేంద్రం (First Aid)',
+    },
+    meaning: {
+      en: 'Indicates emergency first-aid facility nearby for road injuries; also dial 108 or 1033 on highways.',
+      ta: 'அருகில் முதலுதவி மையம் உள்ளது; நெடுஞ்சாலை அவசரத்திற்கு 108 அல்லது 1033 அழைக்கவும்.',
+      hi: 'सड़क चोटों के लिए पास में प्राथमिक उपचार केंद्र है; हाईवे पर 108 या 1033 पर भी कॉल करें।',
+      ml: 'സമീപത്ത് പ്രഥമശുശ്രൂഷാ കേന്ദ്രമുണ്ട്; ഹൈവേയിൽ 108 അല്ലെങ്കിൽ 1033 വിളിക്കുക.',
+      kn: 'ಹತ್ತಿರದಲ್ಲಿ ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರವಿದೆ; ಹೆದ್ದಾರಿಯಲ್ಲಿ 108 ಅಥವಾ 1033 ಗೆ ಕರೆ ಮಾಡಿ.',
+      te: 'దగ్గరలో ప్రథమ చికిత్స కేంద్రం ఉంది; హైవేపై 108 లేదా 1033 కు కాల్ చేయండి.',
     },
   },
 ];

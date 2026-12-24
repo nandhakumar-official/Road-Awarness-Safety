@@ -1,11 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { t } from '../data/i18n';
 import { ROAD_SIGNS, RoadSignCategory, RoadSignItem } from '../data/roadSigns';
-import { BIKER_GROUP_SIGNALS, BikerGroupSignal } from '../data/bikerSignals';
+import {
+  BIKER_GROUP_SIGNALS,
+  BikerSignalCategory,
+} from '../data/bikerSignals';
 import { HelplinesSection } from '../components/layout/HelplinesSection';
 import { RoadReportBanner } from '../components/layout/RoadReportBanner';
+import { BikerSignalSceneSvg } from '../components/signs/BikerSignalSceneSvg';
 
 const SignSvg: React.FC<{ sign: RoadSignItem }> = ({ sign }) => {
   const renderSymbol = () => {
@@ -112,6 +115,42 @@ const SignSvg: React.FC<{ sign: RoadSignItem }> = ({ sign }) => {
             <path d="M58 40 L66 44 L66 64 L58 64" stroke="#0F172A" strokeWidth="4" fill="none" />
           </g>
         );
+      case 'food':
+        return (
+          <g fill="#0F172A" stroke="#0F172A" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="38" y1="30" x2="38" y2="70" strokeWidth="4" />
+            <path d="M33 30 V43 C33 47 43 47 43 43 V30" fill="none" strokeWidth="3" />
+            <line x1="60" y1="45" x2="60" y2="70" strokeWidth="4" />
+            <ellipse cx="60" cy="36" rx="5.5" ry="7.5" />
+          </g>
+        );
+      case 'tea':
+        return (
+          <g>
+            <path d="M33 44 H61 V57 C61 63 55 67 47 67 C39 67 33 63 33 57 Z" fill="#0F172A" />
+            <path d="M61 47 H66 C69 47 70 50 70 52 C70 55 68 57 61 57" stroke="#0F172A" strokeWidth="3.5" fill="none" />
+            <line x1="30" y1="71" x2="66" y2="71" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
+            <path d="M41 37 Q43 32 41 28 M48 37 Q50 32 48 28 M55 37 Q57 32 55 28" stroke="#0F172A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          </g>
+        );
+      case 'rest-area':
+        return (
+          <g fill="#0F172A">
+            <rect x="28" y="54" width="44" height="6" rx="2" />
+            <line x1="30" y1="46" x2="30" y2="68" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
+            <line x1="70" y1="50" x2="70" y2="68" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="38" cy="46" r="4.5" />
+            <path d="M44 46 H65 C68 46 70 49 70 52 H44 Z" />
+          </g>
+        );
+      case 'first-aid':
+        return (
+          <g>
+            <rect x="30" y="34" width="40" height="32" rx="4" fill="#DC2626" />
+            <rect x="47" y="40" width="6" height="20" fill="#FFFFFF" />
+            <rect x="40" y="47" width="20" height="6" fill="#FFFFFF" />
+          </g>
+        );
     }
   };
 
@@ -150,193 +189,6 @@ const SignSvg: React.FC<{ sign: RoadSignItem }> = ({ sign }) => {
   );
 };
 
-const BikerPoseSvg: React.FC<{ pose: BikerGroupSignal['pose'] }> = ({ pose }) => {
-  const prefersReduced = useReducedMotion();
-
-  const armAnimate = (() => {
-    if (prefersReduced) return undefined;
-    switch (pose) {
-      case 'slow-down':
-        return { rotate: [-12, 16, -12] };
-      case 'follow-me':
-        return { rotate: [-16, 12, -16] };
-      case 'hazard-left':
-        return { y: [0, 3.5, 0] };
-      case 'pull-off':
-        return { x: [0, 3, 0] };
-      case 'single-file':
-      case 'double-file':
-        return { y: [0, -2.5, 0] };
-      case 'stop':
-        return { rotate: [0, 6, 0] };
-      case 'left-turn':
-        return { x: [0, -2.5, 0] };
-      case 'right-turn':
-        return { y: [0, -2, 0] };
-      default:
-        return undefined;
-    }
-  })();
-
-  const renderLeftArm = () => {
-    const inner = (() => {
-      switch (pose) {
-        case 'single-file':
-          return (
-            <g>
-              <path d="M40 46 L22 36 L22 14" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <line x1="22" y1="14" x2="22" y2="5" stroke="#FDE68A" strokeWidth="3.5" strokeLinecap="round" />
-            </g>
-          );
-        case 'double-file':
-          return (
-            <g>
-              <path d="M40 46 L22 36 L22 16" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <line x1="19" y1="15" x2="17" y2="6" stroke="#FDE68A" strokeWidth="3" strokeLinecap="round" />
-              <line x1="25" y1="15" x2="27" y2="6" stroke="#FDE68A" strokeWidth="3" strokeLinecap="round" />
-            </g>
-          );
-        case 'slow-down':
-          return (
-            <g>
-              <path d="M40 46 L14 48" stroke="#34D399" strokeWidth="6" strokeLinecap="round" fill="none" />
-              <motion.path
-                d="M12 56 L12 68 M8 64 L12 69 L16 64"
-                stroke="#FBBF24"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                fill="none"
-                animate={prefersReduced ? undefined : { opacity: [0.4, 1, 0.4] }}
-                transition={{ duration: 1.4, repeat: Infinity }}
-              />
-            </g>
-          );
-        case 'stop':
-          return (
-            <g>
-              <path d="M40 46 L20 46 L20 68" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <motion.circle
-                cx="20"
-                cy="70"
-                r="4.5"
-                fill="#F87171"
-                animate={prefersReduced ? undefined : { scale: [1, 1.35, 1], opacity: [0.8, 1, 0.8] }}
-                transition={{ duration: 1.3, repeat: Infinity }}
-              />
-            </g>
-          );
-        case 'left-turn':
-          return (
-            <g>
-              <path d="M40 46 L10 46" stroke="#34D399" strokeWidth="6" strokeLinecap="round" fill="none" />
-              <motion.path
-                d="M16 38 L8 46 L16 54"
-                stroke="#FDE68A"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                fill="none"
-                animate={prefersReduced ? undefined : { opacity: [0.35, 1, 0.35] }}
-                transition={{ duration: 0.9, repeat: Infinity }}
-              />
-            </g>
-          );
-        case 'right-turn':
-          return (
-            <g>
-              <path d="M40 46 L20 46 L20 22" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <motion.path
-                d="M14 27 L20 19 L26 27"
-                stroke="#FDE68A"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                fill="none"
-                animate={prefersReduced ? undefined : { opacity: [0.35, 1, 0.35] }}
-                transition={{ duration: 0.9, repeat: Infinity }}
-              />
-            </g>
-          );
-        case 'hazard-left':
-          return (
-            <g>
-              <path d="M40 46 L16 68" stroke="#34D399" strokeWidth="6" strokeLinecap="round" fill="none" />
-              <motion.circle
-                cx="14"
-                cy="74"
-                r="5"
-                fill="#F59E0B"
-                animate={prefersReduced ? undefined : { scale: [1, 1.3, 1], opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 1.1, repeat: Infinity }}
-              />
-            </g>
-          );
-        case 'follow-me':
-          return (
-            <g>
-              <path d="M40 46 L26 22 L40 12" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <path d="M35 8 L45 12 L37 18" stroke="#38BDF8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-            </g>
-          );
-        case 'pull-off':
-          return (
-            <g>
-              <path d="M40 46 L24 58 L38 62" stroke="#34D399" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <motion.circle
-                cx="44"
-                cy="63"
-                r="4"
-                fill="#38BDF8"
-                animate={prefersReduced ? undefined : { opacity: [0.4, 1, 0.4] }}
-                transition={{ duration: 1.2, repeat: Infinity }}
-              />
-            </g>
-          );
-      }
-    })();
-
-    return (
-      <motion.g
-        style={{ transformOrigin: '40px 46px' }}
-        animate={armAnimate}
-        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        {inner}
-      </motion.g>
-    );
-  };
-
-  return (
-    <svg viewBox="0 0 100 100" className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-[#1A2230] border border-stone-700 p-1" aria-hidden="true">
-      <rect x="46" y="70" width="8" height="22" rx="3" fill="#475569" />
-      <rect x="42" y="64" width="16" height="8" rx="3" fill={pose === 'stop' || pose === 'slow-down' ? '#FF2E2E' : '#EF4444'} />
-      {(pose === 'left-turn' || pose === 'pull-off') && (
-        <motion.circle
-          cx="37"
-          cy="68"
-          r="2.8"
-          fill="#FBBF24"
-          animate={prefersReduced ? undefined : { opacity: [1, 0.15, 1] }}
-          transition={{ duration: 0.55, repeat: Infinity }}
-        />
-      )}
-      {pose === 'right-turn' && (
-        <motion.circle
-          cx="63"
-          cy="68"
-          r="2.8"
-          fill="#FBBF24"
-          animate={prefersReduced ? undefined : { opacity: [1, 0.15, 1] }}
-          transition={{ duration: 0.55, repeat: Infinity }}
-        />
-      )}
-      <line x1="30" y1="42" x2="70" y2="42" stroke="#94A3B8" strokeWidth="3.5" strokeLinecap="round" />
-      <rect x="39" y="42" width="22" height="24" rx="7" fill="#0F172A" stroke="#475569" strokeWidth="1.5" />
-      <circle cx="50" cy="29" r="10.5" fill="#F8FAFC" stroke="#334155" strokeWidth="2" />
-      <path d="M60 46 L68 43" stroke="#94A3B8" strokeWidth="5.5" strokeLinecap="round" />
-      {renderLeftArm()}
-    </svg>
-  );
-};
-
 interface RoadSignsPageProps {
   onOpenReport?: () => void;
 }
@@ -344,17 +196,30 @@ interface RoadSignsPageProps {
 export const RoadSignsPage: React.FC<RoadSignsPageProps> = ({ onOpenReport }) => {
   const { language } = useApp();
   const [filter, setFilter] = useState<'all' | RoadSignCategory>('all');
+  const [bikerFilter, setBikerFilter] = useState<'all' | BikerSignalCategory>('all');
 
   const filtered = useMemo(() => {
     if (filter === 'all') return ROAD_SIGNS;
     return ROAD_SIGNS.filter((s) => s.category === filter);
   }, [filter]);
 
+  const filteredBikerSignals = useMemo(() => {
+    if (bikerFilter === 'all') return BIKER_GROUP_SIGNALS;
+    return BIKER_GROUP_SIGNALS.filter((s) => s.category === bikerFilter);
+  }, [bikerFilter]);
+
   const categories: Array<{ id: 'all' | RoadSignCategory; label: Record<string, string> }> = [
-    { id: 'all', label: { en: 'All Signs (18)', ta: 'அனைத்து குறியீடுகள் (18)', hi: 'सभी चिह्न (18)', ml: 'എല്ലാ ചിഹ്നങ്ങളും (18)', kn: 'ಎಲ್ಲಾ ಚಿಹ್ನೆಗಳು (18)', te: 'అన్ని గుర్తులు (18)' } },
+    { id: 'all', label: { en: `All Signs (${ROAD_SIGNS.length})`, ta: `அனைத்து குறியீடுகள் (${ROAD_SIGNS.length})`, hi: `सभी चिह्न (${ROAD_SIGNS.length})`, ml: `എല്ലാ ചിഹ്നങ്ങളും (${ROAD_SIGNS.length})`, kn: `ಎಲ್ಲಾ ಚಿಹ್ನೆಗಳು (${ROAD_SIGNS.length})`, te: `అన్ని గుర్తులు (${ROAD_SIGNS.length})` } },
     { id: 'mandatory', label: { en: 'Mandatory (Circles)', ta: 'கட்டாய (வட்டம்)', hi: 'अनिवार्य (गोला)', ml: 'നിർബന്ധിത (വൃത്തം)', kn: 'ಕಡ್ಡಾಯ (ವೃತ್ತ)', te: 'తప్పనిసరి (వృత్తం)' } },
     { id: 'cautionary', label: { en: 'Cautionary (Triangles)', ta: 'எச்சரிக்கை (முக்கோணம்)', hi: 'चेतावनी (त्रिभुज)', ml: 'മുന്നറിയിപ്പ് (ത്രികോണം)', kn: 'ಎಚ್ಚರಿಕೆ (ತ್ರಿಕೋನ)', te: 'హెచ్చరిక (త్రిభుజం)' } },
     { id: 'informatory', label: { en: 'Informatory (Blue/Green)', ta: 'தகவல் (நீலம்)', hi: 'सूचना (नीला)', ml: 'വിവരം (നീല)', kn: 'ಮಾಹಿತಿ (ನೀಲಿ)', te: 'సమాచారం (నీలం)' } },
+  ];
+
+  const bikerCategories: Array<{ id: 'all' | BikerSignalCategory; label: Record<string, string> }> = [
+    { id: 'all', label: { en: `All Signals (${BIKER_GROUP_SIGNALS.length})`, ta: `அனைத்தும் (${BIKER_GROUP_SIGNALS.length})`, hi: `सभी संकेत (${BIKER_GROUP_SIGNALS.length})`, ml: `എല്ലാം (${BIKER_GROUP_SIGNALS.length})`, kn: `ಎಲ್ಲಾ (${BIKER_GROUP_SIGNALS.length})`, te: `అన్నీ (${BIKER_GROUP_SIGNALS.length})` } },
+    { id: 'formation', label: { en: 'Riding & Turns', ta: 'வரிசை & திருப்பம்', hi: 'राइडिंग और मोड़', ml: 'യാത്ര & തിരിവ്', kn: 'ರೈಡಿಂಗ್ & ತಿರುವು', te: 'రైడింగ్ & మలుపులు' } },
+    { id: 'break', label: { en: 'Break, Food & Fuel', ta: 'உணவு, தேநீர் & இடைவேளை', hi: 'ब्रेक, खाना और ईंधन', ml: 'ഭക്ഷണം, ചായ & ബ്രേക്ക്', kn: 'ಊಟ, ಚಹಾ & ಇಂಧನ', te: 'భోజనం, టీ & బ్రేక్' } },
+    { id: 'alert', label: { en: 'Hazards & Alerts', ta: 'ஆபத்து & எச்சரிக்கை', hi: 'खतरा और अलर्ट', ml: 'അപകട മുന്നറിയിപ്പ്', kn: 'ಅಪಾಯ & ಎಚ್ಚರಿಕೆ', te: 'ప్రమాద & హెచ్చరికలు' } },
   ];
 
   return (
@@ -452,14 +317,33 @@ export const RoadSignsPage: React.FC<RoadSignsPageProps> = ({ onOpenReport }) =>
           </p>
         </div>
 
+        <div className="flex flex-wrap gap-2">
+          {bikerCategories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setBikerFilter(cat.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors border ${
+                bikerFilter === cat.id
+                  ? 'bg-stone-900 dark:bg-emerald-600 text-white border-stone-900 dark:border-emerald-600'
+                  : 'bg-white dark:bg-[#181B22] border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+              }`}
+            >
+              {cat.label[language] || cat.label.en}
+            </button>
+          ))}
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {BIKER_GROUP_SIGNALS.map((sig) => (
+          {filteredBikerSignals.map((sig) => (
             <article
               key={sig.id}
-              className="group bg-white dark:bg-[#181B22] rounded-xl border border-stone-200 dark:border-stone-800 p-4 flex items-start gap-3.5 shadow-sm"
+              className="group bg-white dark:bg-[#181B22] rounded-xl border border-stone-200 dark:border-stone-800 overflow-hidden flex flex-col shadow-sm"
             >
-              <BikerPoseSvg pose={sig.pose} />
-              <div className="space-y-1 min-w-0">
+              <div className="border-b border-stone-200 dark:border-stone-800">
+                <BikerSignalSceneSvg pose={sig.pose} />
+              </div>
+              <div className="p-4 space-y-1.5 flex-1">
                 <h3 className="text-base font-bold text-stone-900 dark:text-white leading-snug">
                   {t(sig.title, language)}
                 </h3>
