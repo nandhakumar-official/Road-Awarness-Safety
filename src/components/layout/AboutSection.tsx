@@ -1,5 +1,6 @@
 import React from 'react';
-import { ExternalLink, Linkedin, Mail } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
+import { LinkedInIcon } from '../ui/LinkedInIcon';
 import { useApp } from '../../context/AppContext';
 import { t } from '../../data/i18n';
 import { SITE_CONFIG } from '../../data/siteConfig';
@@ -77,7 +78,7 @@ export const AboutSection: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs sm:text-sm font-semibold transition-colors"
             >
-              <Linkedin className="w-4 h-4 shrink-0" />
+              <LinkedInIcon className="w-4 h-4 shrink-0" />
               <span>LinkedIn — {SITE_CONFIG.creatorName}</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-80" />
             </a>

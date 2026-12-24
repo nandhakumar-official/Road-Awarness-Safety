@@ -1,5 +1,6 @@
 import React from 'react';
-import { Linkedin, Mail, ShieldCheck } from 'lucide-react';
+import { Mail, ShieldCheck } from 'lucide-react';
+import { LinkedInIcon } from '../ui/LinkedInIcon';
 import { useApp } from '../../context/AppContext';
 import { t, UI_STRINGS } from '../../data/i18n';
 import { SITE_CONFIG } from '../../data/siteConfig';
@@ -31,7 +32,7 @@ export const Footer: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-[#0A66C2] dark:hover:text-sky-400 transition-colors"
           >
-            <Linkedin className="w-3.5 h-3.5" />
+            <LinkedInIcon className="w-3.5 h-3.5" />
             <span>LinkedIn</span>
           </a>
           <a
