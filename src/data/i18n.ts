@@ -5,8 +5,8 @@ export const SUPPORTED_LANGUAGES: Array<{
   nativeLabel: string;
   englishName: string;
 }> = [
-  { code: 'en', nativeLabel: 'EN', englishName: 'English' },
   { code: 'ta', nativeLabel: 'தமிழ்', englishName: 'Tamil' },
+  { code: 'en', nativeLabel: 'EN', englishName: 'English' },
   { code: 'hi', nativeLabel: 'हिन्दी', englishName: 'Hindi' },
   { code: 'ml', nativeLabel: 'മലയാളം', englishName: 'Malayalam' },
   { code: 'kn', nativeLabel: 'ಕನ್ನಡ', englishName: 'Kannada' },

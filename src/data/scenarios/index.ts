@@ -43,6 +43,8 @@ import nightRainFog from './special-situations/night-rain-fog.json';
 import emergencyWrongSide from './special-situations/emergency-wrong-side.json';
 import twoWheelersTrucksAround from './special-situations/two-wheelers-trucks-around.json';
 import potholesPuddlesStrays from './special-situations/potholes-puddles-strays.json';
+import tyreBurstFloodedUnderpass from './special-situations/tyre-burst-flooded-underpass.json';
+import twoWheelerFilteringParkedSuvs from './special-situations/two-wheeler-filtering-parked-suvs.json';
 
 // Module 8: Road Signs & Markings
 import signsMandatoryCautionaryInfo from './road-signs-markings/signs-mandatory-cautionary-info.json';
@@ -53,6 +55,8 @@ import noEntryOneWayParking from './road-signs-markings/no-entry-one-way-parking
 import bikeVsCarRules from './vehicle-types/bike-vs-car-rules.json';
 import heavyVehicleRules from './vehicle-types/heavy-vehicle-rules.json';
 import bikerGroupRideSignals from './vehicle-types/biker-group-ride-signals.json';
+import carDooringDutchReach from './vehicle-types/car-dooring-dutch-reach.json';
+import stoppedBusBlindSpot from './vehicle-types/stopped-bus-blind-spot.json';
 
 export const SCENARIOS: ScenarioData[] = [
   twoLaneRoad as ScenarioData,
@@ -85,12 +89,16 @@ export const SCENARIOS: ScenarioData[] = [
   emergencyWrongSide as ScenarioData,
   twoWheelersTrucksAround as ScenarioData,
   potholesPuddlesStrays as ScenarioData,
+  tyreBurstFloodedUnderpass as ScenarioData,
+  twoWheelerFilteringParkedSuvs as ScenarioData,
   signsMandatoryCautionaryInfo as ScenarioData,
   laneLinesZebraStop as ScenarioData,
   noEntryOneWayParking as ScenarioData,
   bikeVsCarRules as ScenarioData,
   heavyVehicleRules as ScenarioData,
   bikerGroupRideSignals as ScenarioData,
+  carDooringDutchReach as ScenarioData,
+  stoppedBusBlindSpot as ScenarioData,
 ];
 
 export function getScenarioById(id: string): ScenarioData | undefined {

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { SCENARIOS } from '../data/scenarios';
 import { COURSE_MODULES } from '../data/modules';
 import { ROAD_SIGNS } from '../data/roadSigns';
+import { ROAD_MARKINGS } from '../data/roadMarkings';
+import { PRE_TRIP_CHECKLIST } from '../data/preTripChecklist';
 import { BIKER_GROUP_SIGNALS } from '../data/bikerSignals';
 import { INDIA_HELPLINES } from '../data/helplines';
 import {
@@ -29,15 +31,33 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
       const modScenarios = SCENARIOS.filter((s) => s.moduleId === mod.id);
       expect(modScenarios.length).toBeGreaterThanOrEqual(2);
     }
-    expect(SCENARIOS).toHaveLength(36);
+    expect(SCENARIOS).toHaveLength(40);
   });
 
-  it('validates all 22 road signs, 16 biker group signals, and 6 helplines across 6 languages', () => {
+  it('validates all 22 road signs, 8 road markings, 8 pre-trip checklist items, 16 biker group signals, and 6 helplines across 6 languages', () => {
     expect(ROAD_SIGNS).toHaveLength(22);
     for (const sign of ROAD_SIGNS) {
       for (const lang of LANGUAGES) {
         expect(sign.title[lang]?.trim().length).toBeGreaterThan(0);
         expect(sign.meaning[lang]?.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    expect(ROAD_MARKINGS).toHaveLength(8);
+    for (const mark of ROAD_MARKINGS) {
+      for (const lang of LANGUAGES) {
+        expect(mark.badge[lang]?.trim().length).toBeGreaterThan(0);
+        expect(mark.title[lang]?.trim().length).toBeGreaterThan(0);
+        expect(mark.meaning[lang]?.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    expect(PRE_TRIP_CHECKLIST).toHaveLength(8);
+    for (const item of PRE_TRIP_CHECKLIST) {
+      expect(item.vehicles.length).toBeGreaterThanOrEqual(1);
+      for (const lang of LANGUAGES) {
+        expect(item.title[lang]?.trim().length).toBeGreaterThan(0);
+        expect(item.detail[lang]?.trim().length).toBeGreaterThan(0);
       }
     }
 
@@ -145,7 +165,7 @@ describe('Road Sense India complete 9-module curriculum, road signs & animations
     }
   });
 
-  it('validates all 6 languages, right/wrong outcomes, and 3 quiz questions for all 36 scenarios', () => {
+  it('validates all 6 languages, right/wrong outcomes, and 3 quiz questions for all 40 scenarios', () => {
     const seenIds = new Set<string>();
     for (const sc of SCENARIOS) {
       expect(seenIds.has(sc.id)).toBe(false);

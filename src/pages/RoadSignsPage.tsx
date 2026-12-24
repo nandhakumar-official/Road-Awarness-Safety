@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../data/i18n';
 import { ROAD_SIGNS, RoadSignCategory, RoadSignItem } from '../data/roadSigns';
+import { ROAD_MARKINGS } from '../data/roadMarkings';
 import {
   BIKER_GROUP_SIGNALS,
   BikerSignalCategory,
@@ -9,6 +11,7 @@ import {
 import { HelplinesSection } from '../components/layout/HelplinesSection';
 import { RoadReportBanner } from '../components/layout/RoadReportBanner';
 import { BikerSignalSceneSvg } from '../components/signs/BikerSignalSceneSvg';
+import { RoadMarkingSvg } from '../components/signs/RoadMarkingSvg';
 
 const SignSvg: React.FC<{ sign: RoadSignItem }> = ({ sign }) => {
   const renderSymbol = () => {
@@ -197,16 +200,49 @@ export const RoadSignsPage: React.FC<RoadSignsPageProps> = ({ onOpenReport }) =>
   const { language } = useApp();
   const [filter, setFilter] = useState<'all' | RoadSignCategory>('all');
   const [bikerFilter, setBikerFilter] = useState<'all' | BikerSignalCategory>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const q = searchQuery.trim().toLowerCase();
 
   const filtered = useMemo(() => {
-    if (filter === 'all') return ROAD_SIGNS;
-    return ROAD_SIGNS.filter((s) => s.category === filter);
-  }, [filter]);
+    return ROAD_SIGNS.filter((s) => {
+      if (filter !== 'all' && s.category !== filter) return false;
+      if (!q) return true;
+      return [s.id, s.title.en, t(s.title, language), s.meaning.en, t(s.meaning, language)]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [filter, q, language]);
+
+  const filteredMarkings = useMemo(() => {
+    if (!q) return ROAD_MARKINGS;
+    return ROAD_MARKINGS.filter((m) =>
+      [m.id, m.title.en, t(m.title, language), m.meaning.en, t(m.meaning, language), m.badge.en, t(m.badge, language)]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [q, language]);
 
   const filteredBikerSignals = useMemo(() => {
-    if (bikerFilter === 'all') return BIKER_GROUP_SIGNALS;
-    return BIKER_GROUP_SIGNALS.filter((s) => s.category === bikerFilter);
-  }, [bikerFilter]);
+    return BIKER_GROUP_SIGNALS.filter((s) => {
+      if (bikerFilter !== 'all' && s.category !== bikerFilter) return false;
+      if (!q) return true;
+      return [
+        s.id,
+        s.title.en,
+        t(s.title, language),
+        s.howToSignal.en,
+        t(s.howToSignal, language),
+        s.teamAction.en,
+        t(s.teamAction, language),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [bikerFilter, q, language]);
 
   const categories: Array<{ id: 'all' | RoadSignCategory; label: Record<string, string> }> = [
     { id: 'all', label: { en: `All Signs (${ROAD_SIGNS.length})`, ta: `அனைத்து குறியீடுகள் (${ROAD_SIGNS.length})`, hi: `सभी चिह्न (${ROAD_SIGNS.length})`, ml: `എല്ലാ ചിഹ്നങ്ങളും (${ROAD_SIGNS.length})`, kn: `ಎಲ್ಲಾ ಚಿಹ್ನೆಗಳು (${ROAD_SIGNS.length})`, te: `అన్ని గుర్తులు (${ROAD_SIGNS.length})` } },
@@ -225,23 +261,57 @@ export const RoadSignsPage: React.FC<RoadSignsPageProps> = ({ onOpenReport }) =>
   return (
     <div className="space-y-10">
       <section className="space-y-5">
-        <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white tracking-tight">
-            {t(
-              {
-                en: 'Indian Road Signs & Biker Group Signals',
-                ta: 'இந்திய சாலைக் குறியீடுகள் & பைக் குழு சைகைகள்',
-                hi: 'भारतीय सड़क चिह्न और बाइकर ग्रुप संकेत',
-                ml: 'ഇന്ത്യൻ റോഡ് ചിഹ്നങ്ങളും ബൈക്കർ ഗ്രൂപ്പ് സിഗ്നലുകളും',
-                kn: 'ಭಾರತೀಯ ರಸ್ತೆ ಚಿಹ್ನೆಗಳು ಮತ್ತು ಬೈಕರ್ ಗುಂಪು ಸಂಜ್ಞೆಗಳು',
-                te: 'భారతీయ రోడ్డు గుర్తులు & బైకర్ గ్రూప్ సంజ్ఞలు',
-              },
-              language
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white tracking-tight">
+              {t(
+                {
+                  en: 'Indian Road Signs, Markings & Biker Signals',
+                  ta: 'இந்திய சாலைக் குறியீடுகள், கோடுகள் & பைக் சைகைகள்',
+                  hi: 'भारतीय सड़क चिह्न, मार्किंग और बाइकर संकेत',
+                  ml: 'ഇന്ത്യൻ റോഡ് ചിഹ്നങ്ങൾ, വരകൾ & ബൈക്കർ സിഗ്നലുകൾ',
+                  kn: 'ಭಾರತೀಯ ರಸ್ತೆ ಚಿಹ್ನೆಗಳು, ಗುರುತುಗಳು & ಬೈಕರ್ ಸಂಜ್ಞೆಗಳು',
+                  te: 'భారతీయ రోడ్డు గుర్తులు, మార్కింగ్‌లు & బైకర్ సంజ్ఞలు',
+                },
+                language
+              )}
+            </h1>
+            <p className="text-sm text-stone-600 dark:text-stone-400">
+              Visual reference following Indian Roads Congress (IRC) standards.
+            </p>
+          </div>
+
+          <div className="relative w-full sm:w-72 md:w-80">
+            <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search signs, markings, or biker signals"
+              placeholder={t(
+                {
+                  en: 'Search signs, lines, food, break...',
+                  ta: 'தேடுக (எ.கா: உணவு, கோடு, இடைவேளை)...',
+                  hi: 'खोजें (जैसे: चिह्न, लाइन, खाना, ब्रेक)...',
+                  ml: 'തിരയുക (ഉദാ: വര, ഭക്ഷണം, ബ്രേക്ക്)...',
+                  kn: 'ಹುಡುಕಿ (ಉದಾ: ರೇಖೆ, ಊಟ, ವಿರಾಮ)...',
+                  te: 'వెతకండి (ఉదా: లైన్, భోజనం, బ్రేక్)...',
+                },
+                language
+              )}
+              className="w-full rounded-xl bg-white dark:bg-[#181B22] border border-stone-200 dark:border-stone-800 pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200"
+              >
+                <X className="w-4 h-4" />
+              </button>
             )}
-          </h1>
-          <p className="text-sm text-stone-600 dark:text-stone-400">
-            Visual reference following Indian Roads Congress (IRC) standards.
-          </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -277,6 +347,63 @@ export const RoadSignsPage: React.FC<RoadSignsPageProps> = ({ onOpenReport }) =>
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
                   {t(sign.meaning, language)}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Road Surface Markings Card Grid */}
+      <section aria-labelledby="road-markings-heading" className="space-y-5">
+        <div className="space-y-1.5">
+          <h2
+            id="road-markings-heading"
+            className="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white"
+          >
+            {t(
+              {
+                en: 'Road Surface Markings & Cat’s-Eye Reflectors',
+                ta: 'சாலை மேற்பரப்புக் கோடுகள் & இரவு ஒளிப்பான்கள்',
+                hi: 'सड़क की सतह की मार्किंग और कैट्स-आई रिफ्लेक्टर',
+                ml: 'റോഡ് മാർക്കിംഗുകളും കാറ്റ്സ്-ഐ റിഫ്ലെക്ടറുകളും',
+                kn: 'ರಸ್ತೆ ಮೇಲ್ಮೈ ಗುರುತುಗಳು ಮತ್ತು ಕ್ಯಾಟ್ಸ್-ಐ ಪ್ರತಿಫಲಕಗಳು',
+                te: 'రోడ్డు ఉపరితల మార్కింగ్‌లు & క్యాట్స్-ఐ రిఫ్లెక్టర్లు',
+              },
+              language
+            )}
+          </h2>
+          <p className="text-sm text-stone-600 dark:text-stone-400 max-w-3xl">
+            {t(
+              {
+                en: 'Understand what painted white/yellow lines, yellow box grids, rumble strips, and reflective studs mean before crossing or overtaking.',
+                ta: 'சாலைகளில் வரையப்பட்ட வெள்ளை/மஞ்சள் கோடுகள், மஞ்சள் கட்டம் மற்றும் ஒளிப்பான் நிறங்களின் அர்த்தத்தைத் தெரிந்துகொள்ளுங்கள்.',
+                hi: 'ओवरटेक या क्रॉस करने से पहले सड़क पर बनी सफेद/पीली लाइनों, येलो बॉक्स और रिफ्लेक्टर स्टड्स का मतलब समझें।',
+                ml: 'വെള്ള/മഞ്ഞ വരകൾ, യെല്ലോ ബോക്സ്, റംബിൾ സ്ട്രിപ്പുകൾ എന്നിവയുടെ അർത്ഥം മനസ്സിലാക്കുക.',
+                kn: 'ಬಿಳಿ/ಹಳದಿ ಗೆರೆಗಳು, ಯೆಲ್ಲೋ ಬಾಕ್ಸ್, ರಂಬಲ್ ಸ್ಟ್ರಿಪ್ಸ್ ಮತ್ತು ಪ್ರತಿಫಲಕಗಳ ಅರ್ಥವನ್ನು ತಿಳಿಯಿರಿ.',
+                te: 'ఓవర్‌టేక్ లేదా క్రాస్ చేసే ముందు రోడ్డుపై గీసిన తెలుపు/పసుపు గీతలు, యెల్లో బాక్స్ & రిఫ్లెక్టర్ల అర్థం తెలుసుకోండి.',
+              },
+              language
+            )}
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredMarkings.map((mark) => (
+            <article
+              key={mark.id}
+              className="bg-white dark:bg-[#181B22] rounded-xl border border-stone-200 dark:border-stone-800 p-4 flex items-center gap-4 shadow-sm"
+            >
+              <RoadMarkingSvg id={mark.id} />
+              <div className="space-y-1 min-w-0">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                  {t(mark.badge, language)}
+                </span>
+                <h3 className="text-base font-bold text-stone-900 dark:text-white leading-snug">
+                  {t(mark.title, language)}
+                </h3>
+                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                  {t(mark.meaning, language)}
                 </p>
               </div>
             </article>
