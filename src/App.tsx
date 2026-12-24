@@ -10,26 +10,44 @@ import { CoursePage } from './pages/CoursePage';
 import { ScenarioPage } from './pages/ScenarioPage';
 import { RoadSignsPage } from './pages/RoadSignsPage';
 import { RoadReportPage } from './pages/RoadReportPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-function parseHashRoute(): string {
-  const raw = window.location.hash.replace(/^#/, '');
-  return raw || '/';
+function parseRoute(): string {
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (rawHash) {
+    return rawHash.startsWith('/') ? rawHash : `/${rawHash}`;
+  }
+  const path = window.location.pathname;
+  if (!path || path === '/' || path === '/index.html') {
+    return '/';
+  }
+  return path;
 }
 
 const AppShell: React.FC = () => {
   const { progress } = useApp();
-  const [route, setRoute] = useState<string>(() => parseHashRoute());
+  const [route, setRoute] = useState<string>(() => parseRoute());
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashRoute());
+    const onRouteChange = () => {
+      setRoute(parseRoute());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    };
   }, []);
 
   const navigate = (path: string) => {
+    if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+      window.history.replaceState(null, '', `/#${path}`);
+      setRoute(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     window.location.hash = path;
   };
 
@@ -68,7 +86,15 @@ const AppShell: React.FC = () => {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
-            {route === '/course' ? (
+            {route === '/' ? (
+              <HomePage
+                modules={COURSE_MODULES}
+                scenarios={SCENARIOS}
+                onSelectScenario={(id) => navigate(`/scenario/${id}`)}
+                onOpenCourse={() => navigate('/course')}
+                onOpenReport={() => navigate('/report')}
+              />
+            ) : route === '/course' ? (
               <CoursePage
                 modules={COURSE_MODULES}
                 scenarios={SCENARIOS}
@@ -87,12 +113,9 @@ const AppShell: React.FC = () => {
                 onBackToHome={() => navigate('/')}
               />
             ) : (
-              <HomePage
-                modules={COURSE_MODULES}
-                scenarios={SCENARIOS}
-                onSelectScenario={(id) => navigate(`/scenario/${id}`)}
-                onOpenCourse={() => navigate('/course')}
-                onOpenReport={() => navigate('/report')}
+              <NotFoundPage
+                attemptedPath={route}
+                onNavigate={navigate}
               />
             )}
           </motion.div>
